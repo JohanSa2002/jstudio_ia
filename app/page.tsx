@@ -1,6 +1,6 @@
 import { WebGLShader } from "@/components/ui/web-gl-shader"
 import { LiquidButton } from "@/components/ui/liquid-glass-button"
-import SearchComponent from "@/components/ui/animated-glowing-search-bar"
+import { ContactForm } from "@/components/ui/contact-form"
 
 const services = [
   {
@@ -62,7 +62,7 @@ export default function Home() {
         {/* headline */}
         <h1
           id="hero-heading"
-          className="mb-6 max-w-3xl font-display text-5xl font-extrabold tracking-tight text-white md:text-[clamp(3rem,7vw,5.5rem)] leading-[1.05]"
+          className="mb-6 max-w-3xl font-heading text-5xl font-extrabold tracking-tight text-white md:text-[clamp(3rem,7vw,5.5rem)] leading-[1.05]"
         >
           Lleva tu negocio de la mano de la{" "}
           <em className="not-italic bg-gradient-to-br from-white to-violet-300 bg-clip-text text-transparent">
@@ -83,16 +83,11 @@ export default function Home() {
           </LiquidButton>
         </a>
 
-        <p className="mt-10 text-xs text-white/25 font-mono tracking-widest uppercase">
-          Johan Samudio · CEO, JStudio
-        </p>
-
         {/* scroll indicator */}
         <div
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+          className="absolute bottom-10 left-1/2 -translate-x-1/2"
           aria-hidden="true"
         >
-          <div className="h-8 w-px bg-gradient-to-b from-transparent to-white/20" />
           <svg
             className="animate-bounce text-white/20"
             width="16"
@@ -101,7 +96,7 @@ export default function Home() {
             fill="none"
           >
             <path
-              d="M8 3v10M3 9l5 5 5-5"
+              d="M3 6l5 5 5-5"
               stroke="currentColor"
               strokeWidth="1.5"
               strokeLinecap="round"
@@ -123,7 +118,7 @@ export default function Home() {
           </p>
           <h2
             id="servicios-heading"
-            className="mb-16 font-display text-3xl font-bold text-white md:text-4xl"
+            className="mb-16 font-heading text-3xl font-bold text-white md:text-4xl"
           >
             Lo que puedo hacer por ti
           </h2>
@@ -160,7 +155,7 @@ export default function Home() {
           </p>
           <h2
             id="portafolio-heading"
-            className="mb-16 font-display text-3xl font-bold text-white md:text-4xl"
+            className="mb-16 font-heading text-3xl font-bold text-white md:text-4xl"
           >
             Proyectos destacados
           </h2>
@@ -178,7 +173,7 @@ export default function Home() {
                   <span className="mb-4 inline-block rounded-full border border-white/10 px-3 py-0.5 text-xs text-white/40 font-mono">
                     {p.tag}
                   </span>
-                  <h3 className="mb-3 font-display text-xl font-bold text-white">
+                  <h3 className="mb-3 font-heading text-xl font-bold text-white">
                     {p.name}
                   </h3>
                   <p className="text-sm leading-relaxed text-white/50">{p.description}</p>
@@ -201,22 +196,21 @@ export default function Home() {
           </p>
           <h2
             id="contacto-heading"
-            className="mb-4 font-display text-3xl font-bold text-white md:text-4xl"
+            className="mb-4 font-heading text-3xl font-bold text-white md:text-4xl"
           >
             ¿Tienes un proyecto en mente?
           </h2>
-          <p className="mb-12 max-w-md text-white/50">
+          <p className="mb-10 max-w-lg text-white/50">
             Conversemos sobre cómo la tecnología y la IA pueden transformar tu negocio.
           </p>
 
-          <div className="mb-12">
-            <SearchComponent
-              placeholder="¿En qué puedo ayudarte?"
-              ariaLabel="Campo de mensaje de contacto"
-            />
-          </div>
+          <ContactForm />
 
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <p className="mt-10 mb-2 font-mono text-xs text-white/25 uppercase tracking-widest">
+          Johan Samudio · CEO, JStudio
+        </p>
+
+        <div className="flex flex-col gap-3 sm:flex-row">
             <a
               href="mailto:johan.samudiotrabajo@gmail.com"
               className="inline-flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-6 py-4 text-sm text-white transition-colors hover:border-white/20 hover:bg-white/10"
